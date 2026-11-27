@@ -2,6 +2,12 @@
 
 User-facing changes by release.
 
+## 2.0.14-fork.3 - 2026-11-27
+
+### Fixed
+
+- Skip non-record and cloud-sync conflict filenames (such as iCloud Drive `* 2.json` duplicates) during `VersionedRepository.listRecordIds()` instead of failing execution startup with `Record id must be a constrained identifier.` (`patch/18`).
+
 ## 2.0.14-fork.2 - 2026-11-20
 
 ### Fixed
