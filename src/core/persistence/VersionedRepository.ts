@@ -118,8 +118,13 @@ export class VersionedRepository<TPayload> {
       if (!encodedId || encodedId.includes('/')) {
         return [];
       }
-      const recordId = decodeURIComponent(encodedId);
-      requireRecordId(recordId);
+      // Vault sync engines (e.g., iCloud Drive " 2", Dropbox " (conflicted copy)")
+      // can drop duplicate files with spaces or punctuation into a namespace
+      // directory. Skip non-record filenames instead of failing startup listing.
+      const recordId = decodeListedRecordId(encodedId);
+      if (recordId === null) {
+        return [];
+      }
       return [recordId];
     }).sort();
   }
@@ -511,8 +516,27 @@ function validateNamespace(namespace: string): void {
   }
 }
 
+const CONSTRAINED_RECORD_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+
+function isConstrainedRecordId(recordId: string): boolean {
+  return CONSTRAINED_RECORD_ID_PATTERN.test(recordId);
+}
+
+function decodeListedRecordId(encodedId: string): string | null {
+  let recordId: string;
+  try {
+    recordId = decodeURIComponent(encodedId);
+  } catch {
+    return null;
+  }
+  if (!isConstrainedRecordId(recordId) || encodeURIComponent(recordId) !== encodedId) {
+    return null;
+  }
+  return recordId;
+}
+
 function requireRecordId(recordId: string): void {
-  if (!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(recordId)) {
+  if (!isConstrainedRecordId(recordId)) {
     throw new Error('Record id must be a constrained identifier.');
   }
 }

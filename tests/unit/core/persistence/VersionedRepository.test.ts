@@ -426,5 +426,32 @@ describe('VersionedRepository', () => {
         fileSuffix: 'json',
       })).toThrow(/file suffix/i);
     });
+
+    it('skips cloud-sync conflict copies and non-record filenames when listing', async () => {
+      const storage = new TestDurableStorage();
+      const repository = new VersionedRepository({
+        storage,
+        namespace: 'records',
+        schema,
+        now: () => 100,
+      });
+
+      await repository.save('run-abc123', { count: 1 }, null);
+      await repository.save('scope:run-1', { count: 2 }, null);
+      // iCloud Drive duplicate, Dropbox conflict copy, malformed percent-encoding,
+      // and non-canonical percent-encoded alias of an existing record.
+      storage.seed('records/run-abc123 2.json', JSON.stringify({ count: 1 }));
+      storage.seed('records/run-abc123 (conflicted copy).json', JSON.stringify({ count: 1 }));
+      storage.seed('records/broken%ZZ.json', JSON.stringify({ count: 1 }));
+      storage.seed('records/run%2Dabc123.json', JSON.stringify({ count: 1 }));
+
+      await expect(repository.listRecordIds()).resolves.toEqual(['run-abc123', 'scope:run-1']);
+      await expect(repository.read('run-abc123 2')).rejects.toThrow(
+        'Record id must be a constrained identifier.',
+      );
+      expect(() => repository.save('run-abc123 2', { count: 3 }, null)).toThrow(
+        'Record id must be a constrained identifier.',
+      );
+    });
   });
 });
