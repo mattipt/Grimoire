@@ -7,7 +7,7 @@ This repository is a custom fork of **[sandsaber/Grimoire](https://github.com/sa
 ```mermaid
 flowchart LR
     U["upstream/main (sandsaber/Grimoire)"] --> M["main (Untouched Upstream Mirror)"]
-    M --> P1["patch/01..10 (Atomic Tier 1 Topic Branches)"]
+    M --> P1["patch/01..10, 18 (Atomic Tier 1 Topic Branches)"]
     P1 --> F["fixes/upstream (Tier 1 Integration)"]
     M --> P2["patch/11..17 + fork/provenance (Tier 2)"]
     F --> C["fork/custom (Default Branch: Tier 2 + Provenance)"]
@@ -17,7 +17,7 @@ flowchart LR
 - **`main`**: Fast-forward mirror of `upstream/main`. Never receives custom commits.
 - **`fixes/upstream`**: Provider-neutral bug fixes and general UI/rendering improvements suitable for upstream PRs.
 - **`fork/custom`**: Default branch consumed for BRAT releases, layering Antigravity CLI workflow improvements, full-width assistant prose layout, and `fork/provenance` (`manifest.json`, `README.md`, `FORK.md`, About links, and `-fork.<N>` release support).
-- **`patch/01`–`patch/17`**: Standalone single-concern topic branches so every fix can be inspected or opened as a clean, isolated PR against `sandsaber/Grimoire:main`.
+- **`patch/01`–`patch/18`**: Standalone single-concern topic branches so every fix can be inspected or opened as a clean, isolated PR against `sandsaber/Grimoire:main`.
 
 ## Patch Inventory
 
@@ -35,6 +35,7 @@ flowchart LR
 | `patch/08-markdown-table-cell-wrapping` | `main` | Render markdown tables at full message width with natural cell text wrapping | Yes |
 | `patch/09-dataview-inline-formula-guard` | `main` | Guard inline `=` and `$=` code spans against Dataview inline-query parsing errors | Yes |
 | `patch/10-windowed-step-folding` | `main` | Scrollable recent-steps window (last few vs. show all) for intermediate steps + `enableStepFolding` Display setting | Yes |
+| `patch/18-ignore-non-record-files-in-repository-listing` | `main` | Skip cloud-sync conflict duplicates and non-record filenames in `VersionedRepository.listRecordIds()` instead of failing startup | Yes |
 
 ### Tier 2 — Antigravity & Fork Workflow Customizations (`fork/custom`)
 

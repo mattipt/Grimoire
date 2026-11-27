@@ -19,6 +19,7 @@ TIER1_PATCHES=(
   "patch/08-markdown-table-cell-wrapping"
   "patch/09-dataview-inline-formula-guard"
   "patch/10-windowed-step-folding"
+  "patch/18-ignore-non-record-files-in-repository-listing"
 )
 
 TIER2_PATCHES=(
