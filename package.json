@@ -1,6 +1,6 @@
 {
   "name": "grimoire",
-  "version": "2.0.14",
+  "version": "2.0.14-fork.3",
   "description": "Local-first AI agents for Obsidian: Claude Code, Codex, Qwen Code, Antigravity CLI, Gemini CLI, and OpenCode in a vault-native side panel.",
   "main": "main.js",
   "scripts": {
@@ -60,7 +60,7 @@
     "@typescript-eslint/parser": "^8.72.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "esbuild": "^0.28.2",
-    "eslint": "^10.14.0",
+    "eslint": "10.14.0",
     "eslint-plugin-jest": "^29.17.0",
     "eslint-plugin-obsidianmd": "^0.5.1",
     "eslint-plugin-simple-import-sort": "^14.0.0",
