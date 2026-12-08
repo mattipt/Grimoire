@@ -20,6 +20,7 @@ TIER1_PATCHES=(
   "patch/09-dataview-inline-formula-guard"
   "patch/10-windowed-step-folding"
   "patch/18-ignore-non-record-files-in-repository-listing"
+  "patch/19-antigravity-run-absolute-timeout"
 )
 
 TIER2_PATCHES=(
