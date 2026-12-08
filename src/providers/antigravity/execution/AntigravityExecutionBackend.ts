@@ -165,6 +165,8 @@ export interface AntigravityExecutionBackendContext {
   readonly inactivityTimeoutMs?: number;
   /** The absolute ceiling for one request, however active it stays. */
   readonly absoluteTimeoutMs?: number;
+  /** Live reader for the absolute turn ceiling in ms; `0` disables the ceiling. */
+  readonly runAbsoluteTimeoutMs?: () => number;
   readonly gracefulTerminationMs?: number;
   readonly forcedTerminationMs?: number;
   readonly resultCommitTimeoutMs?: number;
@@ -402,9 +404,14 @@ class AntigravityExecutionRun implements ExecutionRun {
       this.process = process;
       void process.outputLimitExceeded.then(() => this.requestTermination('output-limit'));
       this.armInactivityTimeout();
-      this.absoluteTimeoutHandle = this.context.scheduler.setTimeout(() => {
-        void this.requestTermination('timeout');
-      }, this.context.absoluteTimeoutMs ?? ANTIGRAVITY_ABSOLUTE_TIMEOUT_MS);
+      const ceilingMs = this.context.runAbsoluteTimeoutMs?.()
+        ?? this.context.absoluteTimeoutMs
+        ?? ANTIGRAVITY_ABSOLUTE_TIMEOUT_MS;
+      if (ceilingMs > 0) {
+        this.absoluteTimeoutHandle = this.context.scheduler.setTimeout(() => {
+          void this.requestTermination('timeout');
+        }, ceilingMs);
+      }
       await process.started;
       if (this.cancellation) {
         await this.requestTermination('cancel');
