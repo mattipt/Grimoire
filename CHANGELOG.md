@@ -2,6 +2,12 @@
 
 User-facing changes by release.
 
+## 2.0.14-fork.4 - 2026-12-08
+
+### Fixed
+
+- Wire `runAbsoluteTimeoutMinutes` ("Maximum turn duration") via `resolveRunAbsoluteTimeoutMs` into Antigravity ACP and print-mode execution backends instead of hardcoding a 30-minute ceiling, honoring custom ceilings and `0` to disable (`patch/19`).
+
 ## 2.0.14-fork.3 - 2026-11-27
 
 ### Fixed
